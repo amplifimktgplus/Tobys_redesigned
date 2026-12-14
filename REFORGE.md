@@ -9,7 +9,7 @@
 
 ## Changed
 
-- **Categories always have products.** 131 category addresses hold no products today. They now forward to the closest category that does. Categories with fewer than six products continue into the next larger one.
+- **Categories always have products.** 118 live categories hold no products today. They now forward to the closest category that does, as do 13 internal or duplicate ones. Categories with fewer than six products continue into the next larger one.
 - **Sizes and quick add** from any card, without leaving the page.
 - **Help** is one hub with search, instead of separate pages.
 - **Size charts** read downwards, so the whole chart fits a phone.
