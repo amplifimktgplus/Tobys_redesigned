@@ -1,0 +1,9 @@
+.DS_Store
+node_modules/
+audit/
+refs/
+presets/
+facts/
+project.json
+dist/
+pitch-notes.md
