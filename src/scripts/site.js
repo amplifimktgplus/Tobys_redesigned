@@ -22,7 +22,7 @@
   const seen = (els, fn, o) => { if (!els.length) return; const io = new IntersectionObserver((en) => en.forEach((x) => fn(x.target, x.isIntersecting, io)), o || {}); els.forEach((e) => io.observe(e)); };
 
   // ---------------------------------------------------------------- headline letters, reveals
-  $$('[data-el]').forEach((e) => { const t = e.textContent; e.innerHTML = `<span class="sr">${E(t)}</span><span aria-hidden="true">${[...t].map((c, i) => `<span class="ch" style="--n:${i}">${c === ' ' ? '&nbsp;' : E(c)}</span>`).join('')}</span>`; e.classList.add('is-split'); });
+  $$('[data-el]').forEach((e) => { const t = e.textContent, h = e.closest('h1, h2, h3'); if (h && !h.hasAttribute('aria-label')) h.setAttribute('aria-label', h.textContent.replace(/\s+/g, ' ').trim()); e.innerHTML = `${h ? '' : `<span class="sr">${E(t)}</span>`}<span aria-hidden="true">${[...t].map((c, i) => `<span class="ch" style="--n:${i}">${c === ' ' ? '&nbsp;' : E(c)}</span>`).join('')}</span>`; e.classList.add('is-split'); });
   const show = (x, on, io) => { if (on) { x.classList.add('in'); io.unobserve(x); } };
   seen($$('[data-el]'), show, { rootMargin: '0px 0px -8% 0px' }); seen($$('[data-rv]'), show, { rootMargin: '0px 0px -6% 0px', threshold: .04 });
 

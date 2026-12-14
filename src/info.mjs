@@ -2,7 +2,7 @@
 import { SITE, FACTS, SOCIAL, PRODUCTS, COLS, SPORTNAV, BRANDS, TONE, PHOTO, ARTICLES, BLOGS, PAGES, FAQ, CCFAQ, ELITE, JOBS, STORES, REG, HELP, SERVICES, COMPANY, LEGAL, sportOf } from './content.mjs';
 import { u, asset, esc, ic, nine, logoSvg, el, btn, ctas, arrow, seam, dm, rail, crumbs, ldCrumbs, page, img, rebase } from './lib.mjs';
 import { storeMap, artImg, artCard, fdate } from './home.mjs';
-import { title, band, disc, ALLSHELVES } from './shop.mjs';
+import { title, band, disc, ALLSHELVES, sportGrid } from './shop.mjs';
 
 const abs = (p) => SITE.url.replace(/\/$/, '') + p;
 // captured help copy, minus its repeated "more FAQs" pictures and sign-offs (every help page ends with the same contact card instead)
@@ -175,6 +175,6 @@ export function article(a, i) {
 }
 
 // ---------------------------------------------------------------- 404 and forwards
-export const notFound = () => page({ path: '/404/', title: "Page not found | Toby's Sports", desc: 'That page has moved or never existed.', cls: 'p-404', body: `${band({ ground: 'cobalt', crumb: [['Page not found', null]], head: title('Out of bounds'), text: 'That page has moved or never existed. These ones are in play.', under: ctas(btn('Shop all categories', '/collections/', 'btn--white'), btn('Go home', '/', 'btn--line')), right: `<div class="cl__dm">${dm('404', 'dm--xl')}</div>` })}` });
-export const forward = (from, to, t) => { const d = '../'.repeat(from.split('/').filter(Boolean).length) + to.slice(1); return `<!doctype html><html lang="en-PH"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(t)} | Toby's Sports</title><meta name="robots" content="noindex, nofollow"><link rel="canonical" href="${abs(to)}"><meta http-equiv="refresh" content="0; url=${d}"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0c3fbc;color:#fff;font:600 18px/1.5 system-ui}a{color:#fff}</style></head><body><p>This page has moved. <a href="${d}">${esc(t)}</a></p></body></html>`; };
+export const notFound = () => page({ path: '/404/', title: "Page not found | Toby's Sports", desc: 'That page has moved or never existed.', cls: 'p-404', body: `${band({ ground: 'cobalt', crumb: [['Page not found', null]], head: title('Out of bounds'), text: 'That page has moved or never existed. These ones are in play.', under: ctas(btn('Shop all categories', '/collections/', 'btn--white'), btn('Go home', '/', 'btn--line')), right: `<div class="cl__dm">${dm('404', 'dm--xl')}</div>` })}<section class="sec"><div class="wrap"><h2 class="h2 h2--m">${el('Pick', 66)} ${el('a sport', 125)}</h2>${sportGrid(8)}</div></section>` });
+export const forward = (from, to, t) => { const d = '../'.repeat(from.split('/').filter(Boolean).length) + to.slice(1); return `<!doctype html><html lang="en-PH"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(t)} | Toby's Sports</title><meta name="robots" content="noindex, nofollow"><link rel="canonical" href="${abs(to)}"><link rel="icon" href="${'../'.repeat(from.split('/').filter(Boolean).length)}assets/favicon.svg" type="image/svg+xml"><meta http-equiv="refresh" content="0; url=${d}"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0c3fbc;color:#fff;font:600 18px/1.5 system-ui}a{color:#fff}</style></head><body><p>This page has moved. <a href="${d}">${esc(t)}</a></p></body></html>`; };
 export { ALLSHELVES };
